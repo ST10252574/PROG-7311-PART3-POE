@@ -1,0 +1,44 @@
+@using SabeinGLMS.Web.Enums
+@model SabeinGLMS.Web.Models.ContractDto
+@{ ViewData["Title"] = "Edit Contract"; }
+
+<div class="fb-card">
+    <div class="fb-title-row">
+        <div><h2 class="fb-page-title">Edit Contract</h2></div>
+    </div>
+    <form asp-action="Edit" asp-route-id="@Model.ContractId" method="post" enctype="multipart/form-data">
+        <input asp-for="ContractId" type="hidden" />
+        <div class="fb-form-grid">
+            <div class="fb-form-group">
+                <label asp-for="ClientId" class="fb-label">Client</label>
+                <select asp-for="ClientId" class="fb-select" asp-items="ViewBag.ClientId"></select>
+                <span asp-validation-for="ClientId" class="text-danger"></span>
+            </div>
+            <div class="fb-form-group">
+                <label asp-for="Status" class="fb-label"></label>
+                <select asp-for="Status" class="fb-select" asp-items="Html.GetEnumSelectList<ContractStatus>()"></select>
+            </div>
+            <div class="fb-form-group">
+                <label asp-for="StartDate" class="fb-label"></label>
+                <input asp-for="StartDate" type="date" class="fb-input" />
+            </div>
+            <div class="fb-form-group">
+                <label asp-for="EndDate" class="fb-label"></label>
+                <input asp-for="EndDate" type="date" class="fb-input" />
+            </div>
+            <div class="fb-form-group full">
+                <label asp-for="ServiceLevel" class="fb-label"></label>
+                <input asp-for="ServiceLevel" class="fb-input" />
+            </div>
+            <div class="fb-form-group full">
+                <label class="fb-label">Replace Signed Agreement (optional PDF)</label>
+                <input type="file" name="signedAgreement" class="fb-input" accept=".pdf" />
+            </div>
+        </div>
+        <div class="fb-action-row">
+            <button type="submit" class="fb-btn fb-btn-primary">Update Contract</button>
+            <a asp-action="Index" class="fb-btn fb-btn-soft">Back</a>
+        </div>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

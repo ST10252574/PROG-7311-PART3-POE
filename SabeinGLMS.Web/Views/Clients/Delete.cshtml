@@ -1,0 +1,15 @@
+@model SabeinGLMS.Web.Models.ClientDto
+@{ ViewData["Title"] = "Delete Client"; }
+
+<div class="fb-card">
+    <div class="fb-danger-box"><strong>Delete Confirmation</strong></div>
+    <p><strong>Name:</strong> @Model.Name</p>
+    <p><strong>Region:</strong> @Model.Region</p>
+    <form asp-action="Delete" asp-route-id="@Model.ClientId" method="post">
+        <input asp-for="ClientId" type="hidden" />
+        <div class="fb-action-row">
+            <button type="submit" class="fb-btn fb-btn-danger">Delete</button>
+            <a asp-action="Index" class="fb-btn fb-btn-soft">Cancel</a>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,55 @@
+@model SabeinGLMS.Web.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GLMS — Login</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body class="fb-body" style="display:flex;align-items:center;justify-content:center;min-height:100vh;">
+    <div style="width:100%;max-width:420px;padding:2rem;">
+        <div class="fb-card">
+            <div style="text-align:center;margin-bottom:2rem;">
+                <div class="fb-brand-logo" style="margin:0 auto 1rem;width:56px;height:56px;font-size:1.8rem;">G</div>
+                <h2 class="fb-page-title">GLMS</h2>
+                <div class="fb-subtext">Global Logistics Management System</div>
+            </div>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="fb-danger-box" style="margin-bottom:1rem;">
+                    <asp-validation-summary asp-validation-summary="All" class="text-danger" />
+                </div>
+            }
+
+            <form asp-action="Login" method="post">
+                <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+                <div class="fb-form-group" style="margin-bottom:1rem;">
+                    <label asp-for="Username" class="fb-label">Username</label>
+                    <input asp-for="Username" class="fb-input" placeholder="admin" autocomplete="username" />
+                    <span asp-validation-for="Username" class="text-danger"></span>
+                </div>
+                <div class="fb-form-group" style="margin-bottom:1.5rem;">
+                    <label asp-for="Password" class="fb-label">Password</label>
+                    <input asp-for="Password" type="password" class="fb-input" placeholder="••••••••" autocomplete="current-password" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <button type="submit" class="fb-btn fb-btn-primary" style="width:100%;">Sign In</button>
+            </form>
+
+            <div class="fb-note" style="text-align:center;margin-top:1rem;">
+                Default credentials: <strong>admin</strong> / <strong>GLMS@2026</strong>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@4.0.0/dist/jquery.validate.unobtrusive.min.js"></script>
+</body>
+</html>

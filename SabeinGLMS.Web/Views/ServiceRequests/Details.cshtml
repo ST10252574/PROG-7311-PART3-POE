@@ -1,0 +1,15 @@
+@model SabeinGLMS.Web.Models.ServiceRequestDto
+@{ ViewData["Title"] = "Service Request Details"; }
+
+<div class="fb-card">
+    <div class="fb-card-title">Service Request #@Model.ServiceRequestId</div>
+    <p><strong>Contract ID:</strong> @Model.ContractId</p>
+    <p><strong>Description:</strong> @Model.Description</p>
+    <p><strong>Cost (USD):</strong> $@Model.CostUsd</p>
+    <p><strong>Exchange Rate:</strong> @Model.ExchangeRateUsed</p>
+    <p><strong>Cost (ZAR):</strong> R @Model.CostZar</p>
+    <p><strong>Status:</strong> @Model.Status</p>
+    <div class="fb-action-row">
+        <a asp-action="Index" class="fb-btn fb-btn-soft">Back</a>
+    </div>
+</div>

@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="fb-title-row" style="margin-bottom:1.5rem;">
+    <div>
+        <h2 class="fb-page-title">Dashboard</h2>
+        <div class="fb-subtext">TechMove Logistics — System Overview</div>
+    </div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;margin-bottom:2rem;">
+    <div class="fb-card" style="text-align:center;">
+        <div class="fb-stat-label">Total Clients</div>
+        <div class="fb-stat-value">@ViewBag.ClientCount</div>
+        <a asp-controller="Clients" asp-action="Index" class="fb-btn fb-btn-soft" style="margin-top:.5rem;">View All</a>
+    </div>
+    <div class="fb-card" style="text-align:center;">
+        <div class="fb-stat-label">Total Contracts</div>
+        <div class="fb-stat-value">@ViewBag.ContractCount</div>
+        <a asp-controller="Contracts" asp-action="Index" class="fb-btn fb-btn-soft" style="margin-top:.5rem;">View All</a>
+    </div>
+    <div class="fb-card" style="text-align:center;">
+        <div class="fb-stat-label">Active Contracts</div>
+        <div class="fb-stat-value" style="color:#22c55e;">@ViewBag.ActiveContracts</div>
+        <a asp-controller="Contracts" asp-action="Index" asp-route-status="Active" class="fb-btn fb-btn-soft" style="margin-top:.5rem;">View Active</a>
+    </div>
+    <div class="fb-card" style="text-align:center;">
+        <div class="fb-stat-label">Service Requests</div>
+        <div class="fb-stat-value">@ViewBag.RequestCount</div>
+        <a asp-controller="ServiceRequests" asp-action="Index" class="fb-btn fb-btn-soft" style="margin-top:.5rem;">View All</a>
+    </div>
+</div>
+
+<div class="fb-card">
+    <div class="fb-card-title">Architecture</div>
+    <p class="fb-note">
+        This is the <strong>SabeinGLMS Part 3</strong> modernised SOA version.
+        The MVC frontend communicates exclusively via <strong>REST API calls</strong> to the GLMS Backend API.
+        No database connections exist in this project — all data is served through <code>http://glms-backend-api:8080</code>.
+    </p>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.75rem;">
+        <span class="fb-pill fb-pill-success">JWT Auth</span>
+        <span class="fb-pill fb-pill-success">REST API</span>
+        <span class="fb-pill fb-pill-success">Docker Ready</span>
+        <span class="fb-pill fb-pill-success">SOA Architecture</span>
+    </div>
+</div>

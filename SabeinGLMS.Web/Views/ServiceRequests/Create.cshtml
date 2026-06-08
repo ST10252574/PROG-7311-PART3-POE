@@ -1,0 +1,63 @@
+@using SabeinGLMS.Web.Enums
+@model SabeinGLMS.Web.ViewModels.ServiceRequestCreateViewModel
+@{ ViewData["Title"] = "Create Service Request"; }
+
+<div class="fb-card">
+    <div class="fb-title-row">
+        <div><h2 class="fb-page-title">New Service Request</h2><div class="fb-subtext">Currency auto-converts USD to ZAR</div></div>
+    </div>
+    <form asp-action="Create" method="post">
+        <div class="fb-form-grid">
+            <div class="fb-form-group full">
+                <label asp-for="ContractId" class="fb-label">Contract</label>
+                <select asp-for="ContractId" class="fb-select" asp-items="Model.Contracts">
+                    <option value="">-- Select Contract --</option>
+                </select>
+                <span asp-validation-for="ContractId" class="text-danger"></span>
+            </div>
+            <div class="fb-form-group full">
+                <label asp-for="Description" class="fb-label"></label>
+                <textarea asp-for="Description" class="fb-input" rows="3"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="fb-form-group">
+                <label asp-for="CostUsd" class="fb-label">Cost (USD)</label>
+                <input asp-for="CostUsd" class="fb-input" type="number" step="0.01" id="costUsd" />
+                <span asp-validation-for="CostUsd" class="text-danger"></span>
+            </div>
+            <div class="fb-form-group">
+                <label class="fb-label">Estimated Cost (ZAR)</label>
+                <input id="costZar" class="fb-input" readonly placeholder="Auto-calculated" />
+                <small class="fb-note">Rate: <span id="rateDisplay">Loading...</span></small>
+            </div>
+            <div class="fb-form-group">
+                <label asp-for="Status" class="fb-label"></label>
+                <select asp-for="Status" class="fb-select" asp-items="Html.GetEnumSelectList<ServiceRequestStatus>()"></select>
+            </div>
+        </div>
+        <div class="fb-action-row">
+            <button type="submit" class="fb-btn fb-btn-primary">Create Request</button>
+            <a asp-action="Index" class="fb-btn fb-btn-soft">Back</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        let currentRate = 0;
+        async function loadRate() {
+            try {
+                const res = await fetch('/ServiceRequests/GetExchangeRate');
+                const data = await res.json();
+                currentRate = data.rate || 0;
+                document.getElementById('rateDisplay').textContent = currentRate.toFixed(4);
+            } catch { document.getElementById('rateDisplay').textContent = 'Unavailable'; }
+        }
+        document.getElementById('costUsd').addEventListener('input', function() {
+            const usd = parseFloat(this.value) || 0;
+            document.getElementById('costZar').value = currentRate > 0 ? (usd * currentRate).toFixed(2) : '';
+        });
+        loadRate();
+    </script>
+}

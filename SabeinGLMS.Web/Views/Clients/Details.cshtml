@@ -1,0 +1,14 @@
+@model SabeinGLMS.Web.Models.ClientDto
+@{ ViewData["Title"] = "Client Details"; }
+
+<div class="fb-card">
+    <div class="fb-card-title">Client Details</div>
+    <p><strong>Name:</strong> @Model.Name</p>
+    <p><strong>Contact:</strong> @Model.ContactDetails</p>
+    <p><strong>Region:</strong> @Model.Region</p>
+    <p><strong>Contracts:</strong> @(Model.Contracts?.Count ?? 0)</p>
+    <div class="fb-action-row">
+        <a asp-action="Edit" asp-route-id="@Model.ClientId" class="fb-btn fb-btn-primary">Edit</a>
+        <a asp-action="Index" class="fb-btn fb-btn-soft">Back</a>
+    </div>
+</div>

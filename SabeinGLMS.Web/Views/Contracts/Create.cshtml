@@ -1,0 +1,49 @@
+@using SabeinGLMS.Web.Enums
+@model SabeinGLMS.Web.Models.ContractDto
+@{ ViewData["Title"] = "Create Contract"; }
+
+<div class="fb-card">
+    <div class="fb-title-row">
+        <div><h2 class="fb-page-title">Create Contract</h2><div class="fb-subtext">Register a contract against an existing client</div></div>
+    </div>
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+        <div class="fb-form-grid">
+            <div class="fb-form-group">
+                <label asp-for="ClientId" class="fb-label">Client</label>
+                <select asp-for="ClientId" class="fb-select" asp-items="ViewBag.ClientId">
+                    <option value="">-- Select Client --</option>
+                </select>
+                <span asp-validation-for="ClientId" class="text-danger"></span>
+            </div>
+            <div class="fb-form-group">
+                <label asp-for="Status" class="fb-label"></label>
+                <select asp-for="Status" class="fb-select" asp-items="Html.GetEnumSelectList<ContractStatus>()"></select>
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+            <div class="fb-form-group">
+                <label asp-for="StartDate" class="fb-label"></label>
+                <input asp-for="StartDate" type="date" class="fb-input" />
+                <span asp-validation-for="StartDate" class="text-danger"></span>
+            </div>
+            <div class="fb-form-group">
+                <label asp-for="EndDate" class="fb-label"></label>
+                <input asp-for="EndDate" type="date" class="fb-input" />
+                <span asp-validation-for="EndDate" class="text-danger"></span>
+            </div>
+            <div class="fb-form-group full">
+                <label asp-for="ServiceLevel" class="fb-label"></label>
+                <input asp-for="ServiceLevel" class="fb-input" />
+                <span asp-validation-for="ServiceLevel" class="text-danger"></span>
+            </div>
+            <div class="fb-form-group full">
+                <label class="fb-label">Signed Agreement (PDF only)</label>
+                <input type="file" name="signedAgreement" class="fb-input" accept=".pdf" />
+            </div>
+        </div>
+        <div class="fb-action-row">
+            <button type="submit" class="fb-btn fb-btn-primary">Save Contract</button>
+            <a asp-action="Index" class="fb-btn fb-btn-soft">Back</a>
+        </div>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

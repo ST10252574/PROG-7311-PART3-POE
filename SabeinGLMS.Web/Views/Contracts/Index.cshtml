@@ -1,0 +1,73 @@
+@model IEnumerable<SabeinGLMS.Web.Models.ContractDto>
+@{ ViewData["Title"] = "Contracts"; }
+
+<div class="fb-card">
+    <div class="fb-title-row">
+        <div><h2 class="fb-page-title">Contracts</h2><div class="fb-subtext">Track contract lifecycle, files, and service levels</div></div>
+        <a asp-action="Create" class="fb-btn fb-btn-primary">+ New Contract</a>
+    </div>
+
+    <form method="get" asp-action="Index" class="fb-card" style="background:#f7f8fa;box-shadow:none;margin-bottom:20px;">
+        <div class="fb-form-grid">
+            <div class="fb-form-group">
+                <label class="fb-label">Start Date From</label>
+                <input type="date" name="startDate" class="fb-input" value="@Context.Request.Query["startDate"]" />
+            </div>
+            <div class="fb-form-group">
+                <label class="fb-label">End Date To</label>
+                <input type="date" name="endDate" class="fb-input" value="@Context.Request.Query["endDate"]" />
+            </div>
+            <div class="fb-form-group">
+                <label class="fb-label">Status</label>
+                <select name="status" class="fb-select">
+                    <option value="">-- All --</option>
+                    <option value="Draft">Draft</option>
+                    <option value="Active">Active</option>
+                    <option value="Expired">Expired</option>
+                    <option value="OnHold">On Hold</option>
+                </select>
+            </div>
+            <div class="fb-form-group">
+                <label class="fb-label">Actions</label>
+                <div class="fb-inline-actions">
+                    <button type="submit" class="fb-btn fb-btn-primary">Search</button>
+                    <a asp-action="Index" class="fb-btn fb-btn-soft">Reset</a>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="fb-table-wrap">
+        <table class="fb-table">
+            <thead><tr><th>Client</th><th>Start</th><th>End</th><th>Status</th><th>Service Level</th><th>Agreement</th><th>Actions</th></tr></thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var sc = item.Status.ToString() switch {
+                        "Draft" => "fb-status-draft", "Active" => "fb-status-active",
+                        "Expired" => "fb-status-expired", "OnHold" => "fb-status-onhold", _ => "fb-status-draft"
+                    };
+                    <tr>
+                        <td><strong>@(item.Client?.Name ?? "—")</strong></td>
+                        <td>@item.StartDate.ToShortDateString()</td>
+                        <td>@item.EndDate.ToShortDateString()</td>
+                        <td><span class="fb-status @sc">@item.Status</span></td>
+                        <td>@item.ServiceLevel</td>
+                        <td>
+                            @if (!string.IsNullOrWhiteSpace(item.SignedAgreementFilePath))
+                            { <a asp-action="DownloadAgreement" asp-route-id="@item.ContractId" class="fb-btn fb-btn-soft">Download</a> }
+                            else { <span class="fb-note">No file</span> }
+                        </td>
+                        <td>
+                            <div class="fb-inline-actions">
+                                <a asp-action="Details" asp-route-id="@item.ContractId" class="fb-btn fb-btn-soft">View</a>
+                                <a asp-action="Edit" asp-route-id="@item.ContractId" class="fb-btn fb-btn-soft">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@item.ContractId" class="fb-btn fb-btn-danger">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

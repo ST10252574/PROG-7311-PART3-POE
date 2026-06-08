@@ -1,0 +1,4 @@
+wwwroot\css\site.css
+wwwroot\js\site.js
+C:\Users\lab_services_student\Downloads\SabeinGLMS_Part3_Submission (1)\GLMSSolution\SabeinGLMS.Web\wwwroot\css\site.css
+C:\Users\lab_services_student\Downloads\SabeinGLMS_Part3_Submission (1)\GLMSSolution\SabeinGLMS.Web\wwwroot\js\site.js

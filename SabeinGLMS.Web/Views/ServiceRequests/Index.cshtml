@@ -1,0 +1,44 @@
+@model IEnumerable<SabeinGLMS.Web.Models.ServiceRequestDto>
+@{ ViewData["Title"] = "Service Requests"; }
+
+<div class="fb-card">
+    <div class="fb-title-row">
+        <div><h2 class="fb-page-title">Service Requests</h2><div class="fb-subtext">Manage service operations and converted costs</div></div>
+        <a asp-action="Create" class="fb-btn fb-btn-primary">+ New Request</a>
+    </div>
+    @if (Model != null && Model.Any())
+    {
+        <div class="fb-table-wrap">
+            <table class="fb-table">
+                <thead><tr><th>Contract</th><th>Description</th><th>Cost USD</th><th>Rate</th><th>Cost ZAR</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        var sc = item.Status.ToString() switch {
+                            "Pending" => "fb-status-pending","Approved" => "fb-status-approved",
+                            "Rejected" => "fb-status-rejected","Completed" => "fb-status-completed",_ => "fb-status-pending"
+                        };
+                        <tr>
+                            <td>@item.ContractId</td>
+                            <td><strong>@item.Description</strong></td>
+                            <td>$@item.CostUsd</td>
+                            <td>@item.ExchangeRateUsed</td>
+                            <td>R @item.CostZar</td>
+                            <td><span class="fb-status @sc">@item.Status</span></td>
+                            <td>
+                                <div class="fb-inline-actions">
+                                    <a asp-action="Details" asp-route-id="@item.ServiceRequestId" class="fb-btn fb-btn-soft">View</a>
+                                    <a asp-action="Delete" asp-route-id="@item.ServiceRequestId" class="fb-btn fb-btn-danger">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="fb-note">No service requests yet.</div>
+    }
+</div>

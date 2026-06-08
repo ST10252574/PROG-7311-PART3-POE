@@ -1,0 +1,33 @@
+@model SabeinGLMS.Web.Models.ClientDto
+@{ ViewData["Title"] = "Edit Client"; }
+
+<div class="fb-card">
+    <div class="fb-title-row">
+        <div><h2 class="fb-page-title">Edit Client</h2></div>
+    </div>
+    <form asp-action="Edit" asp-route-id="@Model.ClientId" method="post">
+        <input asp-for="ClientId" type="hidden" />
+        <div class="fb-form-grid">
+            <div class="fb-form-group">
+                <label asp-for="Name" class="fb-label"></label>
+                <input asp-for="Name" class="fb-input" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="fb-form-group">
+                <label asp-for="Region" class="fb-label"></label>
+                <input asp-for="Region" class="fb-input" />
+                <span asp-validation-for="Region" class="text-danger"></span>
+            </div>
+            <div class="fb-form-group full">
+                <label asp-for="ContactDetails" class="fb-label"></label>
+                <input asp-for="ContactDetails" class="fb-input" />
+                <span asp-validation-for="ContactDetails" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="fb-action-row">
+            <button type="submit" class="fb-btn fb-btn-primary">Update Client</button>
+            <a asp-action="Index" class="fb-btn fb-btn-soft">Back</a>
+        </div>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

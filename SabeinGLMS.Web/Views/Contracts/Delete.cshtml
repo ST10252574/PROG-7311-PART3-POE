@@ -1,0 +1,16 @@
+@model SabeinGLMS.Web.Models.ContractDto
+@{ ViewData["Title"] = "Delete Contract"; }
+
+<div class="fb-card">
+    <div class="fb-danger-box"><strong>Delete Confirmation</strong></div>
+    <p><strong>Contract ID:</strong> @Model.ContractId</p>
+    <p><strong>Status:</strong> @Model.Status</p>
+    <p><strong>Service Level:</strong> @Model.ServiceLevel</p>
+    <form asp-action="Delete" asp-route-id="@Model.ContractId" method="post">
+        <input asp-for="ContractId" type="hidden" />
+        <div class="fb-action-row">
+            <button type="submit" class="fb-btn fb-btn-danger">Delete Contract</button>
+            <a asp-action="Index" class="fb-btn fb-btn-soft">Cancel</a>
+        </div>
+    </form>
+</div>

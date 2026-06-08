@@ -1,0 +1,15 @@
+@model SabeinGLMS.Web.Models.ServiceRequestDto
+@{ ViewData["Title"] = "Delete Service Request"; }
+
+<div class="fb-card">
+    <div class="fb-danger-box"><strong>Delete Confirmation</strong></div>
+    <p><strong>Description:</strong> @Model.Description</p>
+    <p><strong>Cost USD:</strong> $@Model.CostUsd</p>
+    <p><strong>Cost ZAR:</strong> R @Model.CostZar</p>
+    <form asp-action="Delete" asp-route-id="@Model.ServiceRequestId" method="post">
+        <div class="fb-action-row">
+            <button type="submit" class="fb-btn fb-btn-danger">Delete</button>
+            <a asp-action="Index" class="fb-btn fb-btn-soft">Cancel</a>
+        </div>
+    </form>
+</div>

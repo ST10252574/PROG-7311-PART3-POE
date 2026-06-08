@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - GLMS</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="fb-body">
+    <div class="fb-app-shell">
+        <aside class="fb-sidebar">
+            <div class="fb-brand">
+                <div class="fb-brand-logo">G</div>
+                <div>
+                    <div class="fb-brand-title">GLMS</div>
+                    <div class="fb-brand-sub">TechMove Logistics</div>
+                </div>
+            </div>
+            <nav class="fb-nav">
+                <a asp-controller="Home" asp-action="Index" class="fb-nav-link"><span>🏠</span> <span>Home</span></a>
+                <a asp-controller="Clients" asp-action="Index" class="fb-nav-link"><span>👥</span> <span>Clients</span></a>
+                <a asp-controller="Contracts" asp-action="Index" class="fb-nav-link"><span>📄</span> <span>Contracts</span></a>
+                <a asp-controller="ServiceRequests" asp-action="Index" class="fb-nav-link"><span>🛠</span> <span>Service Requests</span></a>
+            </nav>
+            <div class="fb-sidebar-card">
+                <div class="fb-sidebar-card-title">Architecture</div>
+                <p class="mb-2">SOA — Part 3</p>
+                <span class="fb-pill fb-pill-success">API Connected</span>
+            </div>
+        </aside>
+        <div class="fb-main-area">
+            <header class="fb-topbar">
+                <div class="fb-topbar-left">
+                    <span style="font-size:.85rem;color:#64748b;">Connected to GLMS API</span>
+                </div>
+                <div class="fb-topbar-right">
+                    <div class="fb-topbar-chip">@(Context.Session.GetString("Username") ?? "Admin")</div>
+                    <form asp-controller="Auth" asp-action="Logout" method="post" style="display:inline;">
+                        <button type="submit" class="fb-btn fb-btn-soft" style="font-size:.8rem;padding:.3rem .7rem;">Logout</button>
+                    </form>
+                </div>
+            </header>
+            <main class="fb-content">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

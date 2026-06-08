@@ -1,0 +1,34 @@
+@model SabeinGLMS.Web.Models.ContractDto
+@{ ViewData["Title"] = "Contract Details"; }
+
+<div class="fb-page-grid">
+    <section>
+        <div class="fb-card">
+            <div class="fb-card-title">Contract Details</div>
+            <p><strong>Client:</strong> @(Model.Client?.Name ?? "—")</p>
+            <p><strong>Start Date:</strong> @Model.StartDate.ToShortDateString()</p>
+            <p><strong>End Date:</strong> @Model.EndDate.ToShortDateString()</p>
+            <p><strong>Status:</strong> @Model.Status</p>
+            <p><strong>Service Level:</strong> @Model.ServiceLevel</p>
+            @if (!string.IsNullOrWhiteSpace(Model.SignedAgreementFilePath))
+            {
+                <p><strong>Signed Agreement:</strong>
+                    <a asp-action="DownloadAgreement" asp-route-id="@Model.ContractId" class="fb-btn fb-btn-soft">Download PDF</a>
+                </p>
+            }
+            <div class="fb-action-row">
+                <a asp-action="Edit" asp-route-id="@Model.ContractId" class="fb-btn fb-btn-primary">Edit</a>
+                <a asp-action="Index" class="fb-btn fb-btn-soft">Back</a>
+            </div>
+        </div>
+    </section>
+    <aside>
+        <div class="fb-card">
+            <div class="fb-card-title">Service Activity</div>
+            <div class="fb-stat">
+                <div class="fb-stat-label">Linked Service Requests</div>
+                <div class="fb-stat-value">@(Model.ServiceRequests?.Count ?? 0)</div>
+            </div>
+        </div>
+    </aside>
+</div>
